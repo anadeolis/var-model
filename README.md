@@ -43,6 +43,12 @@ with the market-excess-return argument in the pipeline document.
   of the AlphaMark benchmarking harness
   (https://github.com/mcucurin/alphamark), which reproduces the same
   headline numbers independently.
+- `nirvar_pipeline.py` — NIRVAR extension (Martin, Reinert & Cucuringu,
+  arXiv:2407.13314): network-restricted VAR(1) on the full 694-stock
+  universe, same window/hedge/evaluation. Sharpe 3.00 vs 1.76 baseline.
+- `make_nirvar_features.py` — writes both models' signals as AlphaMark
+  daily input files for side-by-side benchmarking. Requires
+  nirvar_signals.pkl produced by nirvar_pipeline.py.
 
 ## How to run
 
@@ -56,3 +62,4 @@ Requires Python 3.10+ with `numpy`, `pandas`, `scipy`.
    ```bash
    python3 var_pipeline.py        # prints the full results table
    python3 make_var_features.py   # writes AlphaMark input files
+  
